@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What about HJEY</title>
+<link rel="icon" href="https://i.postimg.cc/Tw4NJpWQ/file-0000000081a062468943464b9e836642.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+body{background:#1e1e2f;color:#fff;display:flex;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;border:none;outline:none;}
+
+/* Sidebar */
+#sidebar{
+  width:250px;
+  background:#111;
+  position:fixed;
+  height:100%;
+  top:0;
+  left:0;
+  padding-top:80px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  z-index:1000;
+  transform: translateX(-260px); /* مخفي من البداية */
+  transition: transform 0.4s ease; /* انزلاق سلس */
+}
+#sidebar.active{
+  transform: translateX(0); /* يظهر */
+}
+#sidebar a{color:#fff;padding:15px 20px;display:block;border-radius:8px;transition:0.3s;}
+#sidebar a:hover{background:#8c00ff;}
+
+/* Hamburger */
+.hamburger{
+  position:fixed;top:20px;left:20px;width:35px;height:30px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  cursor:pointer;z-index:1100;
+}
+.hamburger div{height:5px;background:#8c00ff;border-radius:5px;transition:0.3s;}
+
+/* Content sections */
+#content{margin-left:20px;padding:20px;width:100%;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* Header */
+header{text-align:center;padding:80px 20px;}
+header img{width:150px;height:150px;border-radius:50%;border:3px solid #8c00ff;transition:0.3s;}
+header img:hover{transform:scale(1.05);}
+header h1{font-size:2.5em;margin:15px 0 5px;color:#8c00ff;}
+header p{font-size:1.2em;color:#ccc;}
+
+/* Accounts */
+.accounts{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.account-btn{display:flex;align-items:center;gap:10px;padding:10px 20px;background:#8c00ff;border-radius:10px;transition:0.3s;}
+.account-btn:hover{background:#5e00a3;transform:scale(1.05);}
+.account-btn img{width:30px;height:30px;}
+
+/* Servers */
+#servers{background:#111;overflow:hidden;position:relative;}
+.server-container{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;z-index:1;position:relative;}
+.server-btn{padding:15px 30px;border-radius:10px;background:#ff00c8;color:#fff;font-weight:bold;transition:0.3s;}
+.server-btn:hover{background:#e600a3;transform:scale(1.05);}
+#lightningCanvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+/* Programming */
+.skills{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;}
+.skill{background:#222;padding:15px 25px;border-radius:10px;transition:0.3s;cursor:grab;}
+.skill:hover{background:#333;}
+
+/* Order Form */
+.order-form{max-width:500px;margin:auto;display:flex;flex-direction:column;gap:15px;}
+.order-form input,.order-form textarea,.order-form button{padding:10px;border-radius:10px;border:none;}
+.order-form input,.order-form textarea{background:#333;color:#fff;}
+.order-form button{background:#8c00ff;color:#fff;font-weight:bold;transition:0.3s;}
+.order-form button:hover{background:#5e00a3;transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<!-- Hamburger -->
+<div class="hamburger" onclick="toggleSidebar()">
+<div></div><div></div><div></div>
+</div>
+
+<!-- Sidebar -->
+<div id="sidebar">
+<a href="#" onclick="showSection('about'); toggleSidebar(); return false;">الواجهة</a>
+<a href="#" onclick="showSection('accounts'); toggleSidebar(); return false;">حساباتي</a>
+<a href="#" onclick="showSection('servers'); toggleSidebar(); return false;">سيرفراتي</a>
+<a href="#" onclick="showSection('programming'); toggleSidebar(); return false;">البرمجة</a>
+<a href="#" onclick="showSection('order'); toggleSidebar(); return false;">طلب برمجة</a>
+</div>
+
+<!-- Content -->
+<div id="content">
+
+<!-- About Me -->
+<div id="about" class="section active">
+<header>
+<img src="https://i.postimg.cc/Tw4NJpWQ/file-0000000081a062468943464b9e836642.png" alt="HJEY">
+<h1>يوسف ℍ𝕁𝔼𝕐</h1>
+<p>مبرمج وعنده سيرفرات برمجة في Discord</p>
+</header>
+</div>
+
+<!-- Accounts -->
+<div id="accounts" class="section">
+<h2>حساباتي</h2>
+<div class="accounts">
+<a href="https://discordapp.com/users/1407875946559701092" target="_blank" class="account-btn">
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Discord_logo.svg" alt="Discord">Discord
+</a>
+<a href="https://www.tiktok.com/@12wvkh_1?_t=ZS-8zRVBOkUHEw&_r=1" target="_blank" class="account-btn">
+<img src="https://upload.wikimedia.org/wikipedia/en/6/69/TikTok_logo.svg" alt="TikTok">TikTok
+</a>
+</div>
+</div>
+
+<!-- Servers -->
+<div id="servers" class="section">
+<h2>سيرفراتي</h2>
+<canvas id="lightningCanvas"></canvas>
+<div class="server-container">
+<a href="https://discord.gg/37gSK7JjEf" target="_blank" class="server-btn">شوب</a>
+<a href="https://discord.gg/nbRKgdPuYP" target="_blank" class="server-btn">سيرفس</a>
+<a href="https://sa3eqa.thteam.me/" target="_blank" class="server-btn">موقع سيرفراتي</a>
+</div>
+</div>
+
+<!-- Programming -->
+<div id="programming" class="section">
+<h2>مهاراتي البرمجية</h2>
+<div class="skills">
+<div class="skill">HTML & CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Python</div>
+<div class="skill">Node.js</div>
+</div>
+</div>
+
+<!-- Order Form -->
+<div id="order" class="section">
+<h2>طلب برمجة</h2>
+<form class="order-form" onsubmit="sendOrder(event)">
+<input type="text" name="name" placeholder="اسمك" required>
+<input type="text" name="discord" placeholder="ايدي Discord" required>
+<textarea name="note" placeholder="ملاحظة: لازم يدخل سيرفر السيرفرس" rows="4" required></textarea>
+<button type="submit">إرسال الطلب</button>
+</form>
+</div>
+
+</div>
+
+<script>
+// Sidebar toggle
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('active');
+}
+
+// Section switch
+function showSection(id){
+  let sections=document.querySelectorAll('.section');
+  sections.forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Lightning effect
+const canvas=document.getElementById('lightningCanvas');
+if(canvas){
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=document.getElementById('servers').offsetHeight;
+const drops=[];
+for(let i=0;i<150;i++){drops.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,l:Math.random()*1+1,xs:Math.random()*2-1,ys:Math.random()*4+4});}
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.strokeStyle='rgba(173,216,230,0.5)';
+ctx.lineWidth=1;
+for(let i=0;i<drops.length;i++){
+let d=drops[i];
+ctx.beginPath();
+ctx.moveTo(d.x,d.y);
+ctx.lineTo(d.x+d.xs*1.5,d.y+d.ys);
+ctx.stroke();
+d.x+=d.xs;d.y+=d.ys;
+if(d.y>canvas.height){d.y=0;d.x=Math.random()*canvas.width;}
+}
+if(Math.random()<0.02){ctx.fillStyle='rgba(255,255,255,0.2)';ctx.fillRect(0,0,canvas.width,canvas.height);}
+requestAnimationFrame(draw);
+}
+draw();
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=document.getElementById('servers').offsetHeight;});
+
+// Visitor Counter
+let visitors=localStorage.getItem('visitors')||0;
+visitors++;
+localStorage.setItem('visitors',visitors);
+
+// Send order to webhook
+function sendOrder(e){
+e.preventDefault();
+const form=e.target;
+const name=form.name.value;
+const discord=form.discord.value;
+const note=form.note.value;
+fetch("https://discord.com/api/webhooks/1413095817883160668/rWEsLU7q42kO6xHdoi52vdQgQ-qnfEE3eRYlPv4Rr7aqZ_KI79qhbD1VKBJi5KQTpDWK",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({content:`- - طلب جديد من\n- الاسم : ${name}\n- العضو : <@${discord}>\n- الطلب : ${note}`})
+}).then(()=>{alert("تم إرسال الطلب!");form.reset();}).catch(()=>{alert("فشل الإرسال!");});
+}
+</script>
+
+</body>
+</html>
